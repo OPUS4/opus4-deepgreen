@@ -36,6 +36,7 @@ use DOMXPath;
 use Opus\Common\Document;
 use Opus\DeepGreen\Import\JatsToOpusConverter;
 use Opus\I18n\Languages;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 use function dirname;
@@ -103,9 +104,7 @@ class Jats2OpusConverterTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider monthProvider
-     */
+    #[DataProvider('monthProvider')]
     public function testFormatMonth(string $month, string $expected)
     {
         $this->assertEquals($expected, JatsToOpusConverter::formatMonth($month));
